@@ -1,422 +1,655 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eric的減脂與體重追蹤儀表板</title>
-    <!-- 引入 Tailwind CSS 進行快速美化 -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Chart.js 繪製圖表 -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- 引入 FontAwesome 圖示 -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #f1f5f9;
-            font-family: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 1rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
-            transition: transform 0.2s ease-in-out;
-        }
-        .glass-card:hover {
-            transform: translateY(-2px);
-        }
-        .tabular-nums {
-            font-variant-numeric: tabular-nums;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eric 的減脂與體重追蹤互動儀表板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-2px); }
+  </style>
 </head>
-<body class="text-gray-800 antialiased p-4 md:p-8">
-    <div class="max-w-7xl mx-auto space-y-6">
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- 頂部標題區塊 -->
-        <header class="flex flex-col md:flex-row justify-between items-center glass-card p-6 border-l-4 border-teal-500">
+    <!-- Top Header -->
+    <header class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 border-l-4 border-l-teal-500">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300">
+              <i class="fa-solid fa-bolt mr-1"></i> W9 最新突破 72kg 區間
+            </span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+              <i class="fa-regular fa-clock mr-1"></i>最後更新：2026 / 12 / 05
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
+            <i class="fa-solid fa-person-running text-teal-500 mr-2"></i>Eric 的減脂與體重追蹤儀表板
+          </h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            身高 173 cm ｜ 起始 82.0 kg (BMI 27.4) ｜ 目標 12/12 達 69.0 kg
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <button id="themeToggle" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+            <span id="themeText">深色模式</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Milestone Progress Bar -->
+      <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+          <span class="font-semibold text-slate-700 dark:text-slate-300">
+            減重目標進度：<span class="text-teal-600 dark:text-teal-400 font-bold tabular-nums">74.6%</span>（已減 9.70 / 13.00 kg）
+          </span>
+          <span class="text-amber-600 dark:text-amber-400 font-medium tabular-nums">
+            <i class="fa-solid fa-flag-checkered mr-1"></i>距健康 BMI&lt;24 (71.8kg) 僅剩 0.50 kg！
+          </span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-teal-500 via-emerald-500 to-cyan-400 rounded-full transition-all duration-700" style="width: 74.6%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-slate-400 dark:text-slate-500 mt-1.5 tabular-nums">
+          <span>起始 82.0 kg</span>
+          <span class="hidden sm:inline">78.0 kg</span>
+          <span class="hidden sm:inline">75.0 kg</span>
+          <span class="text-teal-600 dark:text-teal-400 font-semibold">目前 72.30 kg</span>
+          <span>健康 71.8 kg</span>
+          <span>目標 69.0 kg</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 4 KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 border-t-4 border-t-blue-500 flex items-center gap-4">
+        <div class="p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+          <i class="fa-solid fa-weight-scale text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">最新體重 (12/05)</p>
+          <p class="text-2xl sm:text-3xl font-bold tabular-nums">72.30 <span class="text-sm font-normal text-slate-400">kg</span></p>
+          <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-0.5 tabular-nums">較 11/25 再降 1.30 kg</p>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 border-t-4 border-t-emerald-500 flex items-center gap-4">
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+          <i class="fa-solid fa-heart-pulse text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">目前 BMI 指數</p>
+          <p class="text-2xl sm:text-3xl font-bold tabular-nums">24.16</p>
+          <p class="text-xs text-amber-600 dark:text-amber-400 font-medium mt-0.5 tabular-nums">距正常 &lt;24 只差 0.50 kg</p>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 border-t-4 border-t-orange-500 flex items-center gap-4">
+        <div class="p-3.5 rounded-2xl bg-orange-50 dark:bg-orange-900/30 text-orange-500 dark:text-orange-400">
+          <i class="fa-solid fa-fire text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">累計已減重</p>
+          <p class="text-2xl sm:text-3xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">-9.70 <span class="text-sm font-normal text-slate-400">kg</span></p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">起始 82.0 kg → 72.30 kg</p>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 border-t-4 border-t-purple-500 flex items-center gap-4">
+        <div class="p-3.5 rounded-2xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+          <i class="fa-solid fa-bullseye text-2xl"></i>
+        </div>
+        <div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">距離 69.0 kg 目標</p>
+          <p class="text-2xl sm:text-3xl font-bold tabular-nums">3.30 <span class="text-sm font-normal text-slate-400">kg</span></p>
+          <p class="text-xs text-purple-600 dark:text-purple-400 font-medium mt-0.5 tabular-nums">平均每週減 1.08 kg</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Charts + Interactive Simulator -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Weight / BMI Trend Chart -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800 dark:text-white">
+              <i class="fa-solid fa-chart-line text-teal-500 mr-2"></i>體重與 BMI 變化曲線
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊右方按鈕切換每日趨勢、每週進度或 BMI 曲線</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+            <button data-wmode="daily" class="w-tab px-3 py-1.5 rounded-lg bg-teal-600 text-white transition">每日體重</button>
+            <button data-wmode="weekly" class="w-tab px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">每週進度</button>
+            <button data-wmode="bmi" class="w-tab px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">BMI 曲線</button>
+          </div>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="weightChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Interactive BMI & Goal Simulator + Checklist -->
+      <div class="space-y-6">
+        <!-- Simulator -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5">
+          <h2 class="text-base font-bold text-slate-800 dark:text-white mb-1">
+            <i class="fa-solid fa-sliders text-teal-500 mr-2"></i>目標體重與 BMI 模擬器
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">拖曳滑桿試算目標體重對應的 BMI 與預估天數</p>
+
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">模擬體重</span>
+            <span id="simWeightVal" class="text-lg font-bold text-teal-600 dark:text-teal-400 tabular-nums">71.8 kg</span>
+          </div>
+          <input id="simSlider" type="range" min="65.0" max="75.0" step="0.1" value="71.8"
+            class="w-full accent-teal-600 cursor-pointer" />
+          <div class="flex justify-between text-[11px] text-slate-400 tabular-nums mb-3">
+            <span>65.0 kg</span>
+            <span>69.0 目標</span>
+            <span>75.0 kg</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3">
             <div>
-                <h1 class="text-3xl font-bold text-slate-800">
-                    <i class="fa-solid fa-person-running text-teal-500 mr-3"></i>Eric 的減脂進度儀表板
-                </h1>
-                <p class="text-slate-500 mt-2">終極目標：12/12 達成 69.0 kg（目前達成率 64.6%，距健康 BMI&lt;24 僅剩 1.80 kg）</p>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">模擬 BMI</div>
+              <div id="simBmi" class="text-base font-bold tabular-nums mt-0.5">23.99</div>
             </div>
-            <div class="mt-4 md:mt-0 text-right bg-slate-50 p-3 rounded-lg border border-slate-100">
-                <p class="text-sm text-slate-500">系統最後更新日期</p>
-                <p class="text-lg font-bold text-teal-600 tabular-nums"><i class="fa-regular fa-clock mr-1"></i> 2026 / 11 / 25</p>
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">體態判定</div>
+              <div id="simStatus" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1">健康正常</div>
             </div>
-        </header>
-
-        <!-- 四大核心數據卡片 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- 卡片 1: 目前體重 -->
-            <div class="glass-card p-6 flex items-center space-x-5 border-t-4 border-blue-400">
-                <div class="p-4 bg-blue-100 text-blue-600 rounded-full shadow-inner">
-                    <i class="fa-solid fa-weight-scale text-2xl"></i>
-                </div>
-                <div>
-                    <p class="text-sm text-slate-500 font-medium">目前體重 (11/25)</p>
-                    <p class="text-3xl font-bold text-slate-800 tabular-nums">73.60 <span class="text-lg text-slate-400 font-normal">kg</span></p>
-                    <p class="text-xs text-teal-600 font-medium mt-0.5 tabular-nums">較 11/07 再降 1.30 kg</p>
-                </div>
+            <div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">還需減重</div>
+              <div id="simDiff" class="text-base font-bold tabular-nums mt-0.5">-0.5 kg</div>
             </div>
-
-            <!-- 卡片 2: 目前 BMI -->
-            <div class="glass-card p-6 flex items-center space-x-5 border-t-4 border-green-400">
-                <div class="p-4 bg-green-100 text-green-600 rounded-full shadow-inner">
-                    <i class="fa-solid fa-heart-pulse text-2xl"></i>
-                </div>
-                <div>
-                    <p class="text-sm text-slate-500 font-medium">目前 BMI</p>
-                    <p class="text-3xl font-bold text-slate-800 tabular-nums">24.59</p>
-                    <p class="text-xs text-slate-500 mt-0.5 tabular-nums">距正常 &lt;24 (71.8kg) 剩 1.80 kg</p>
-                </div>
-            </div>
-
-            <!-- 卡片 3: 累計減去 -->
-            <div class="glass-card p-6 flex items-center space-x-5 border-t-4 border-orange-400">
-                <div class="p-4 bg-orange-100 text-orange-500 rounded-full shadow-inner">
-                    <i class="fa-solid fa-fire text-2xl"></i>
-                </div>
-                <div>
-                    <p class="text-sm text-slate-500 font-medium">總計已減去</p>
-                    <p class="text-3xl font-bold text-slate-800 tabular-nums">8.40 <span class="text-lg text-slate-400 font-normal">kg</span></p>
-                    <p class="text-xs text-slate-500 mt-0.5 tabular-nums">初始 82.0 kg → 73.60 kg</p>
-                </div>
-            </div>
-
-            <!-- 卡片 4: 距離目標 -->
-            <div class="glass-card p-6 flex items-center space-x-5 border-t-4 border-purple-400">
-                <div class="p-4 bg-purple-100 text-purple-600 rounded-full shadow-inner">
-                    <i class="fa-solid fa-bullseye text-2xl"></i>
-                </div>
-                <div>
-                    <p class="text-sm text-slate-500 font-medium">距離 69.0kg 目標</p>
-                    <p class="text-3xl font-bold text-slate-800 tabular-nums">4.60 <span class="text-lg text-slate-400 font-normal">kg</span></p>
-                    <p class="text-xs text-purple-600 font-medium mt-0.5 tabular-nums">目標達成率 64.6%</p>
-                </div>
-            </div>
+          </div>
+          <p id="simEta" class="text-xs text-slate-500 dark:text-slate-400 mt-2.5 text-center tabular-nums">
+            以近兩週平均速率（約 0.14 kg/天）預估約 <b class="text-teal-600 dark:text-teal-400">4 天</b> 達成
+          </p>
         </div>
 
-        <!-- 曲線圖與策略區塊 -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-            <!-- 體重趨勢圖 (佔據 2 欄) -->
-            <div class="glass-card p-6 lg:col-span-2">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-                    <h2 class="text-xl font-bold text-slate-700"><i class="fa-solid fa-chart-line text-teal-500 mr-2"></i>體重下降趨勢圖</h2>
-                    <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-medium">
-                        <button id="btnDailyWeight" class="px-3 py-1 rounded-md bg-teal-600 text-white transition">每日紀錄</button>
-                        <button id="btnWeeklyWeight" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">每週進度</button>
-                    </div>
-                </div>
-                <div class="relative h-72 w-full">
-                    <canvas id="weightChart"></canvas>
-                </div>
-            </div>
-
-            <!-- 任務清單與策略提示 (佔據 1 欄) -->
-            <div class="glass-card p-6 flex flex-col justify-between">
-                <div>
-                    <h2 class="text-lg font-bold mb-4 text-slate-700"><i class="fa-solid fa-clipboard-check text-teal-500 mr-2"></i>每日任務監控</h2>
-                    <ul class="space-y-3">
-                        <li class="flex items-center text-slate-600 bg-slate-50 p-2 rounded">
-                            <i class="fa-regular fa-circle-check text-green-500 mr-3 text-lg"></i>
-                            <span class="text-sm font-medium">熱量控制：1,550 ~ 1,650 kcal</span>
-                        </li>
-                        <li class="flex items-center text-slate-600 bg-slate-50 p-2 rounded">
-                            <i class="fa-regular fa-circle-check text-green-500 mr-3 text-lg"></i>
-                            <span class="text-sm font-medium">蛋白質達標：110 ~ 125g</span>
-                        </li>
-                        <li class="flex items-center text-slate-600 bg-slate-50 p-2 rounded">
-                            <i class="fa-regular fa-circle-check text-green-500 mr-3 text-lg"></i>
-                            <span class="text-sm font-medium">充足飲水：2,500 ~ 3,000 c.c.</span>
-                        </li>
-                        <li class="flex items-center text-slate-600 bg-slate-50 p-2 rounded">
-                            <i class="fa-regular fa-circle-check text-green-500 mr-3 text-lg"></i>
-                            <span class="text-sm font-medium">充足睡眠：23:30 躺平 (滿 7hr)</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="mt-6 bg-teal-50 p-4 rounded-lg border border-teal-100">
-                    <h3 class="text-sm text-teal-800 font-bold mb-2"><i class="fa-solid fa-bolt mr-1"></i> 11/25 最新階段建議</h3>
-                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 marker:text-teal-400">
-                        <li><b>體重突破：</b>正式進入 73kg 區間（73.60 kg），距健康 BMI&lt;24 僅剩 1.8 kg。</li>
-                        <li><b>蛋白質補充：</b>11/25 早午餐已攝取 49g，晚餐建議補充 60~75g 優質蛋白（無糖豆漿、魚肉、豆腐或雞胸肉）。</li>
-                        <li><b>運動維持：</b>持續慢跑 40-50 分、啞鈴 RDL 與睡前伸展抬腿。</li>
-                    </ul>
-                </div>
-            </div>
+        <!-- Interactive Daily Checklist -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-slate-800 dark:text-white">
+              <i class="fa-solid fa-clipboard-check text-teal-500 mr-2"></i>今日任務打卡
+            </h2>
+            <span id="checklistScore" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 tabular-nums">0/5</span>
+          </div>
+          <div id="checklistContainer" class="space-y-2 text-xs"></div>
         </div>
+      </div>
+    </section>
 
-        <!-- 每日熱量與蛋白質攝取分析圖 -->
-        <div class="glass-card p-6">
-            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-                <div>
-                    <h2 class="text-xl font-bold text-slate-700"><i class="fa-solid fa-utensils text-teal-500 mr-2"></i>每日熱量與蛋白質攝取分析圖</h2>
-                    <p class="text-xs text-slate-500 mt-1">目標熱量 1,550~1,650 kcal ｜ 目標蛋白質 110~125g</p>
-                </div>
-                <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-medium">
-                    <button id="btnCalories" class="px-3 py-1 rounded-md bg-teal-600 text-white transition">熱量 (kcal)</button>
-                    <button id="btnProtein" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">蛋白質 (g)</button>
-                </div>
-            </div>
-            <div class="relative h-64 w-full">
-                <canvas id="nutritionChart"></canvas>
-            </div>
+    <!-- Nutrition Bar Chart -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800 dark:text-white">
+            <i class="fa-solid fa-utensils text-teal-500 mr-2"></i>每日熱量與蛋白質攝取分析
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">每日目標：熱量 1,550~1,650 kcal ｜ 蛋白質 110~125 g</p>
         </div>
-
-        <!-- 每週體重與體態紀錄總表 -->
-        <div class="glass-card p-6 overflow-hidden">
-            <h2 class="text-xl font-bold mb-4 text-slate-700"><i class="fa-solid fa-calendar-week text-teal-500 mr-2"></i>每週體重與體態紀錄總表</h2>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-100 text-slate-600 text-sm tracking-wider">
-                            <th class="p-3 rounded-tl-lg font-semibold whitespace-nowrap">週次</th>
-                            <th class="p-3 font-semibold whitespace-nowrap">日期區間</th>
-                            <th class="p-3 font-semibold whitespace-nowrap text-right">體重 (kg)</th>
-                            <th class="p-3 font-semibold whitespace-nowrap text-right">週變化 (kg)</th>
-                            <th class="p-3 font-semibold whitespace-nowrap text-center">睡眠</th>
-                            <th class="p-3 font-semibold whitespace-nowrap">運動執行紀錄</th>
-                            <th class="p-3 rounded-tr-lg font-semibold">備註與體態心得</th>
-                        </tr>
-                    </thead>
-                    <tbody id="weeklyTableBody" class="text-slate-700 text-sm"></tbody>
-                </table>
-            </div>
+        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+          <button data-nmode="calories" class="n-tab px-3 py-1.5 rounded-lg bg-teal-600 text-white transition">熱量 (kcal)</button>
+          <button data-nmode="protein" class="n-tab px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">蛋白質 (g)</button>
+          <button data-nmode="both" class="n-tab px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">雙軸對比</button>
         </div>
+      </div>
+      <div class="relative h-64 w-full">
+        <canvas id="nutritionChart"></canvas>
+      </div>
+    </section>
 
-        <!-- 每日飲食熱量與體重明細表 -->
-        <div class="glass-card p-6 overflow-hidden">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-                <h2 class="text-xl font-bold text-slate-700"><i class="fa-solid fa-list-ul text-teal-500 mr-2"></i>每日飲食、熱量與體重明細表</h2>
-                <input id="logSearch" type="text" placeholder="搜尋日期或食物 (例如 11/25、雞胸肉)..."
-                    class="w-full sm:w-64 px-3 py-2 rounded-lg text-sm bg-slate-50 border border-slate-200 text-slate-700 focus:outline-none focus:border-teal-500">
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-100 text-slate-600 text-sm tracking-wider">
-                            <th class="p-3 rounded-tl-lg font-semibold whitespace-nowrap">日期</th>
-                            <th class="p-3 font-semibold whitespace-nowrap text-right">體重 (kg)</th>
-                            <th class="p-3 font-semibold whitespace-nowrap text-right">熱量 (kcal)</th>
-                            <th class="p-3 font-semibold whitespace-nowrap text-right">蛋白質 (g)</th>
-                            <th class="p-3 font-semibold min-w-[260px]">三餐飲食內容</th>
-                            <th class="p-3 rounded-tr-lg font-semibold min-w-[180px]">運動 / 評估建議</th>
-                        </tr>
-                    </thead>
-                    <tbody id="dailyTableBody" class="text-slate-700 text-sm"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- Chart.js 與表格渲染腳本 -->
-    <script>
-        const dailyRecords = [
-            { date: '起始', weight: 82.00, kcal: null, protein: null, meals: '初始體重基準 (BMI 27.4)', note: '目標 12/12 達 69.0 kg' },
-            { date: '10/04', weight: 79.30, kcal: 1375, protein: 58.3, meals: '早：蛋黃酥1顆｜午：蘋果+水煮蛋+無糖高纖豆漿450ml｜晚：泡麵1碗+肉片', note: '首日紀錄' },
-            { date: '10/05', weight: 79.10, kcal: 1330, protein: 68.5, meals: '早：蛋黃酥1顆｜午：茶葉蛋+蘋果+厚濃豆漿｜晚：板豆腐2塊+雞棒棒腿2隻+玉米｜點心：冰淇淋半杯', note: '跳舞運動1小時 + 大腿伸展10分鐘' },
-            { date: '10/06', weight: 78.50, kcal: 2200, protein: null, meals: '早：鳳梨酥1.5顆｜午：板豆腐2+雞棒棒腿2+玉米+蘋果｜晚：椒麻雞拌麵+半個雞排+泰奶', note: '熱量較高，需注意外食油脂' },
-            { date: '10/07', weight: null,  kcal: 1045, protein: 37.0, meals: '早：手工蛋捲1支｜午：蘋果+水煮蛋｜晚：自煮小卷麵+澎湃豆花', note: '當日無體重紀錄' },
-            { date: '10/08', weight: 79.30, kcal: 1180, protein: 56.0, meals: '早：手工蛋捲1條｜午：自煮小卷麵｜晚：酪梨青醬鮭魚能量碗', note: '體重微幅波動' },
-            { date: '10/09', weight: 78.50, kcal: 810,  protein: 70.0, meals: '早：水煮蛋1顆｜午：蘋果+卜蜂雞胸+厚濃黑豆奶｜晚：栗子南瓜+氣炸板豆腐', note: '高蛋白原型食物組合' },
-            { date: '10/10', weight: 78.15, kcal: 885,  protein: 54.0, meals: '早：閃電輕奶昔1包｜午：蘋果+水煮蛋+豆漿375ml｜晚：炒花椰菜+蝦仁烘蛋', note: 'W1 結束降至 78.15 kg' },
-            { date: '10/13', weight: 78.30, kcal: 1115, protein: 65.0, meals: '早：葡萄乾麵包｜午：蘋果+水煮蛋｜晚：羊肉湯+牛排+高麗菜', note: '晚餐蛋白質豐富' },
-            { date: '10/15', weight: 77.80, kcal: 1180, protein: 81.0, meals: '早：饅頭1顆｜午：魚肉+嫩豆腐+玉米筍+杏鮑菇+皎白筍｜晚：牛小排+雞腿肉丁+高麗菜', note: '首度跌破 78 kg' },
-            { date: '10/18', weight: 78.10, kcal: 1230, protein: 73.0, meals: '早：生乳燒2顆｜午：鮭魚肉+炸香菇+花椰菜｜晚：白蘿蔔+杏鮑菇+棒棒腿3支', note: 'W2 穩定維持 78.10 kg' },
-            { date: '10/19', weight: 77.85, kcal: 880,  protein: 34.0, meals: '早：生乳燒4顆｜午：白蘿蔔+杏鮑菇+棒棒腿2隻', note: '僅記錄早午餐' },
-            { date: '10/21', weight: 76.65, kcal: null, protein: null, meals: '未記錄餐點明細', note: 'W3 重大突破，直落至 76.65 kg' },
-            { date: '11/01', weight: 76.30, kcal: null, protein: null, meals: '未記錄餐點明細', note: 'W4 穩健降至 76.30 kg (BMI 25.49)' },
-            { date: '11/07', weight: 74.90, kcal: 0,    protein: 0,    meals: '當日暫無餐點紀錄', note: '慢跑40-50分、啞鈴RDL、抬腿；突破74kg區間 (BMI 25.02)' },
-            { date: '11/24', weight: null,  kcal: 290,  protein: 44.0, meals: '晚：雞胸肉+秋葵+水煮蛋', note: '純粹高蛋白低脂晚餐' },
-            { date: '11/25', weight: 73.60, kcal: 510,  protein: 49.0, meals: '早：草莓優格+蘋果｜午：雞胸肉+秋葵+水煮蛋｜晚：暫無', note: '🎉 突破 73kg 區間 (BMI 24.59)！累計減重 8.4 kg' }
-        ];
-
-        const weeklyRecords = [
-            { week: '起始', range: '—', weight: 82.00, diff: null, sleep: '7小時', exercise: '—', note: '初始紀錄' },
-            { week: 'W1', range: '10/04 - 10/10', weight: 78.15, diff: -3.85, sleep: '7小時', exercise: '晚間有氧 / 跳舞 / 伸展', note: '體重顯著降至 78.15kg，輕奶昔與原型食物搭配效果顯著。' },
-            { week: 'W2', range: '10/11 - 10/18', weight: 78.10, diff: -0.05, sleep: '7小時', exercise: '晚間運動 / 核心 / 腿部肌力', note: '體重穩定維持在 77.8~78.1kg 低檔區間。' },
-            { week: 'W3', range: '10/19 - 10/21', weight: 76.65, diff: -1.45, sleep: '7小時', exercise: '核心 / 腿部 / 有氧', note: '重大突破！體重直落降至 76.65kg！' },
-            { week: 'W4', range: '10/22 - 11/01', weight: 76.30, diff: -0.35, sleep: '7小時', exercise: '慢跑 / RDL / 伸展', note: '穩健降至 76.30kg，BMI 降至 25.49。' },
-            { week: 'W5', range: '11/02 - 11/07', weight: 74.90, diff: -1.40, sleep: '7小時', exercise: '慢跑 / RDL / 抬腿放鬆', note: '重大里程碑！突破進入 74kg 區間 (74.90kg)，累計減重 7.1kg，BMI 降至 25.02！' },
-            { week: 'W8', range: '11/24 - 11/25', weight: 73.60, diff: -1.30, sleep: '7小時', exercise: '待更新', note: '🎉 突破進入 73kg 區間 (73.60kg)，累計減重 8.4kg，BMI 降至 24.59！' }
-        ];
-
-        // 渲染每週總表
-        document.getElementById('weeklyTableBody').innerHTML = weeklyRecords.slice().reverse().map((r, idx) => `
-            <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors ${idx === 0 ? 'bg-teal-50/40' : ''}">
-                <td class="p-3 font-bold ${idx === 0 ? 'text-teal-700' : 'text-slate-700'} whitespace-nowrap">${r.week}</td>
-                <td class="p-3 text-slate-500 whitespace-nowrap tabular-nums">${r.range}</td>
-                <td class="p-3 font-bold text-right whitespace-nowrap tabular-nums ${idx === 0 ? 'text-teal-700' : ''}">${r.weight.toFixed(2)}</td>
-                <td class="p-3 text-right whitespace-nowrap tabular-nums font-semibold ${r.diff !== null ? 'text-emerald-600' : 'text-slate-400'}">${r.diff !== null ? r.diff.toFixed(2) : '—'}</td>
-                <td class="p-3 text-center text-slate-500 whitespace-nowrap">${r.sleep}</td>
-                <td class="p-3 text-slate-600 whitespace-nowrap">${r.exercise}</td>
-                <td class="p-3 text-slate-600">${r.note}</td>
+    <!-- Weekly Summary Table -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
+      <h2 class="text-lg font-bold text-slate-800 dark:text-white mb-4">
+        <i class="fa-solid fa-calendar-week text-teal-500 mr-2"></i>每週體重與體態紀錄總表（W1 ～ W9）
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-xs uppercase">
+              <th class="p-3 rounded-tl-lg font-semibold whitespace-nowrap">週次</th>
+              <th class="p-3 font-semibold whitespace-nowrap">日期區間</th>
+              <th class="p-3 font-semibold whitespace-nowrap text-right">體重 (kg)</th>
+              <th class="p-3 font-semibold whitespace-nowrap text-right">週變化 (kg)</th>
+              <th class="p-3 font-semibold whitespace-nowrap text-center">睡眠</th>
+              <th class="p-3 font-semibold whitespace-nowrap">運動執行紀錄</th>
+              <th class="p-3 rounded-tr-lg font-semibold">備註與體態心得</th>
             </tr>
-        `).join('');
+          </thead>
+          <tbody id="weeklyTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
 
-        // 渲染每日明細表
-        function renderDailyTable(filter = '') {
-            const q = filter.trim().toLowerCase();
-            const list = dailyRecords.slice().reverse().filter(r =>
-                !q || r.date.toLowerCase().includes(q) || r.meals.toLowerCase().includes(q) || r.note.toLowerCase().includes(q)
-            );
-            document.getElementById('dailyTableBody').innerHTML = list.map((r, idx) => `
-                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors ${idx === 0 && !q ? 'bg-teal-50/30' : ''}">
-                    <td class="p-3 font-bold whitespace-nowrap tabular-nums ${idx === 0 && !q ? 'text-teal-700' : 'text-slate-700'}">${r.date}</td>
-                    <td class="p-3 text-right font-bold whitespace-nowrap tabular-nums">${r.weight !== null ? r.weight.toFixed(2) : '<span class="text-slate-400 font-normal">—</span>'}</td>
-                    <td class="p-3 text-right whitespace-nowrap tabular-nums">${r.kcal !== null ? r.kcal.toLocaleString() : '<span class="text-slate-400">—</span>'}</td>
-                    <td class="p-3 text-right whitespace-nowrap tabular-nums">${r.protein !== null ? r.protein.toFixed(1) : '<span class="text-slate-400">—</span>'}</td>
-                    <td class="p-3 text-slate-600 text-xs leading-relaxed">${r.meals}</td>
-                    <td class="p-3 text-slate-500 text-xs leading-relaxed">${r.note}</td>
-                </tr>
-            `).join('');
-        }
+    <!-- Daily Diet & Weight Table with Filters -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800 dark:text-white">
+            <i class="fa-solid fa-list-ul text-teal-500 mr-2"></i>每日飲食、熱量與體重明細表
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊任一列可展開詳細建議與運動紀錄</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium">
+            <button data-filter="all" class="f-tab px-2.5 py-1 rounded-lg bg-teal-600 text-white transition">全部</button>
+            <button data-filter="weight" class="f-tab px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 transition">有體重</button>
+            <button data-filter="highp" class="f-tab px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 transition">高蛋白 ≥50g</button>
+          </div>
+          <input id="logSearch" type="text" placeholder="搜尋日期或食物..."
+            class="w-full sm:w-52 px-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:border-teal-500" />
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 text-xs uppercase">
+              <th class="p-3 rounded-tl-lg font-semibold whitespace-nowrap">日期</th>
+              <th class="p-3 font-semibold whitespace-nowrap text-right">體重 (kg)</th>
+              <th class="p-3 font-semibold whitespace-nowrap text-right">熱量 (kcal)</th>
+              <th class="p-3 font-semibold whitespace-nowrap text-right">蛋白質 (g)</th>
+              <th class="p-3 font-semibold min-w-[240px]">三餐飲食內容</th>
+              <th class="p-3 rounded-tr-lg font-semibold min-w-[180px]">運動 / 評估建議</th>
+            </tr>
+          </thead>
+          <tbody id="dailyTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Schedule & Tips -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5">
+        <h3 class="text-base font-bold text-slate-800 dark:text-white mb-3">
+          <i class="fa-regular fa-calendar-check text-teal-500 mr-2"></i>日常作息規劃
+        </h3>
+        <div class="grid grid-cols-2 gap-2.5 text-xs text-slate-600 dark:text-slate-300">
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg"><b class="text-teal-600 dark:text-teal-400">06:50</b> 起床</div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg"><b class="text-teal-600 dark:text-teal-400">08:45 - 17:35</b> 工作</div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg"><b class="text-teal-600 dark:text-teal-400">19:30</b> 清淡晚餐</div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg"><b class="text-teal-600 dark:text-teal-400">20:30 - 21:00</b> 晚間有氧</div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg"><b class="text-teal-600 dark:text-teal-400">22:30</b> 關閉強光螢幕</div>
+          <div class="bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-lg"><b class="text-teal-600 dark:text-teal-400">23:30</b> 躺平就寢 (7hr)</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5">
+        <h3 class="text-base font-bold text-slate-800 dark:text-white mb-3">
+          <i class="fa-solid fa-bowl-food text-teal-500 mr-2"></i>三餐飲食調整指引
+        </h3>
+        <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+          <li><b>早餐 (08:45)：</b>無糖高纖豆漿 + 地瓜 / 茶葉蛋（約 350-400 大卡）</li>
+          <li><b>午餐 (12:30)：</b>外食便當（半飯、烤/滷/蒸主菜）或超商高纖組合（約 550-600 大卡）</li>
+          <li><b>點心 (16:30)：</b>無調味堅果一小把，防止下班暴飲暴食（約 100 大卡）</li>
+          <li><b>晚餐 (19:30)：</b>雞肉/豆腐/魚肉 + 大量蔬菜，少油少鹽（約 400-450 大卡）</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const HEIGHT_M = 1.73;
+    const CURRENT_WEIGHT = 72.30;
+
+    const dailyRecords = [
+      { date: '起始', weight: 82.00, kcal: null, protein: null, meals: '初始體重基準 (BMI 27.4)', note: '目標 12/12 達 69.0 kg' },
+      { date: '10/04', weight: 79.30, kcal: 1375, protein: 58.3, meals: '早：蛋黃酥1顆｜午：蘋果+水煮蛋+無糖高纖豆漿450ml｜晚：泡麵1碗+肉片', note: '首日紀錄' },
+      { date: '10/05', weight: 79.10, kcal: 1330, protein: 68.5, meals: '早：蛋黃酥1顆｜午：茶葉蛋+蘋果+厚濃豆漿｜晚：板豆腐2塊+雞棒棒腿2隻+玉米｜點心：冰淇淋半杯', note: '跳舞運動1小時 + 大腿伸展10分鐘' },
+      { date: '10/06', weight: 78.50, kcal: 2200, protein: null, meals: '早：鳳梨酥1.5顆｜午：板豆腐2+雞棒棒腿2+玉米+蘋果｜晚：椒麻雞拌麵+半個雞排+泰奶', note: '熱量較高，需注意外食油脂' },
+      { date: '10/07', weight: null,  kcal: 1045, protein: 37.0, meals: '早：手工蛋捲1支｜午：蘋果+水煮蛋｜晚：自煮小卷麵+澎湃豆花', note: '當日無體重紀錄' },
+      { date: '10/08', weight: 79.30, kcal: 1180, protein: 56.0, meals: '早：手工蛋捲1條｜午：自煮小卷麵｜晚：酪梨青醬鮭魚能量碗', note: '體重微幅波動' },
+      { date: '10/09', weight: 78.50, kcal: 810,  protein: 70.0, meals: '早：水煮蛋1顆｜午：蘋果+卜蜂雞胸+厚濃黑豆奶｜晚：栗子南瓜+氣炸板豆腐', note: '高蛋白原型食物組合' },
+      { date: '10/10', weight: 78.15, kcal: 885,  protein: 54.0, meals: '早：閃電輕奶昔1包｜午：蘋果+水煮蛋+豆漿375ml｜晚：炒花椰菜+蝦仁烘蛋', note: 'W1 結束降至 78.15 kg' },
+      { date: '10/13', weight: 78.30, kcal: 1115, protein: 65.0, meals: '早：葡萄乾麵包｜午：蘋果+水煮蛋｜晚：羊肉湯+牛排+高麗菜', note: '晚餐蛋白質豐富' },
+      { date: '10/15', weight: 77.80, kcal: 1180, protein: 81.0, meals: '早：饅頭1顆｜午：魚肉+嫩豆腐+玉米筍+杏鮑菇+皎白筍｜晚：牛小排+雞腿肉丁+高麗菜', note: '首度跌破 78 kg' },
+      { date: '10/18', weight: 78.10, kcal: 1230, protein: 73.0, meals: '早：生乳燒2顆｜午：鮭魚肉+炸香菇+花椰菜｜晚：白蘿蔔+杏鮑菇+棒棒腿3支', note: 'W2 穩定維持 78.10 kg' },
+      { date: '10/19', weight: 77.85, kcal: 880,  protein: 34.0, meals: '早：生乳燒4顆｜午：白蘿蔔+杏鮑菇+棒棒腿2隻', note: '僅記錄早午餐' },
+      { date: '10/21', weight: 76.65, kcal: null, protein: null, meals: '未記錄餐點明細', note: 'W3 重大突破，直落至 76.65 kg' },
+      { date: '11/01', weight: 76.30, kcal: null, protein: null, meals: '未記錄餐點明細', note: 'W4 穩健降至 76.30 kg (BMI 25.49)' },
+      { date: '11/07', weight: 74.90, kcal: 0,    protein: 0,    meals: '當日暫無餐點紀錄', note: '慢跑40-50分、啞鈴RDL、抬腿；突破74kg區間 (BMI 25.02)' },
+      { date: '11/24', weight: null,  kcal: 290,  protein: 44.0, meals: '晚：雞胸肉+秋葵+水煮蛋', note: '純粹高蛋白低脂晚餐' },
+      { date: '11/25', weight: 73.60, kcal: 510,  protein: 49.0, meals: '早：草莓優格+蘋果｜午：雞胸肉+秋葵+水煮蛋｜晚：暫無', note: '突破 73kg 區間 (BMI 24.59)！累計減重 8.4 kg' },
+      { date: '12/05', weight: 72.30, kcal: 0,    protein: 0,    meals: '當日尚未記錄餐點', note: '🎉 突破 72kg 區間 (BMI 24.16)！累計減重 9.7 kg，距健康 BMI<24 僅剩 0.5 kg！' }
+    ];
+
+    const weeklyRecords = [
+      { week: '起始', range: '—', weight: 82.00, diff: null, sleep: '7小時', exercise: '—', note: '初始紀錄' },
+      { week: 'W1', range: '10/04 - 10/10', weight: 78.15, diff: -3.85, sleep: '7小時', exercise: '晚間有氧 / 跳舞 / 伸展', note: '體重顯著降至 78.15kg，輕奶昔與原型食物搭配效果顯著。' },
+      { week: 'W2', range: '10/11 - 10/18', weight: 78.10, diff: -0.05, sleep: '7小時', exercise: '晚間運動 / 核心 / 腿部肌力', note: '體重穩定維持在 77.8~78.1kg 低檔區間。' },
+      { week: 'W3', range: '10/19 - 10/21', weight: 76.65, diff: -1.45, sleep: '7小時', exercise: '核心 / 腿部 / 有氧', note: '重大突破！體重直落降至 76.65kg！' },
+      { week: 'W4', range: '10/22 - 11/01', weight: 76.30, diff: -0.35, sleep: '7小時', exercise: '慢跑 / RDL / 伸展', note: '穩健降至 76.30kg，BMI 降至 25.49。' },
+      { week: 'W5', range: '11/02 - 11/07', weight: 74.90, diff: -1.40, sleep: '7小時', exercise: '慢跑 / RDL / 抬腿放鬆', note: '重大里程碑！突破進入 74kg 區間 (74.90kg)，累計減重 7.1kg，BMI 降至 25.02！' },
+      { week: 'W8', range: '11/24 - 11/25', weight: 73.60, diff: -1.30, sleep: '7小時', exercise: '待更新', note: '突破進入 73kg 區間 (73.60kg)，累計減重 8.4kg，BMI 降至 24.59！' },
+      { week: 'W9', range: '11/26 - 12/05', weight: 72.30, diff: -1.30, sleep: '7小時', exercise: '待更新', note: '🎉 突破進入 72kg 區間 (72.30kg)，累計減重 9.7kg，BMI 降至 24.16！' }
+    ];
+
+    // Theme Toggle
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    let isDark = localStorage.getItem('wt_theme') === 'dark';
+
+    function applyTheme() {
+      htmlEl.classList.toggle('dark', isDark);
+      themeIcon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+      themeText.textContent = isDark ? '淺色模式' : '深色模式';
+      renderWeightChart(currentWMode);
+      renderNutritionChart(currentNMode);
+    }
+    themeToggle.addEventListener('click', () => {
+      isDark = !isDark;
+      localStorage.setItem('wt_theme', isDark ? 'dark' : 'light');
+      applyTheme();
+    });
+
+    // Weekly Table
+    document.getElementById('weeklyTableBody').innerHTML = weeklyRecords.slice().reverse().map((r, idx) => `
+      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition ${idx === 0 ? 'bg-teal-50/50 dark:bg-teal-950/30' : ''}">
+        <td class="p-3 font-bold whitespace-nowrap ${idx === 0 ? 'text-teal-600 dark:text-teal-400' : ''}">${r.week}</td>
+        <td class="p-3 text-slate-500 dark:text-slate-400 whitespace-nowrap tabular-nums">${r.range}</td>
+        <td class="p-3 text-right font-bold whitespace-nowrap tabular-nums">${r.weight.toFixed(2)}</td>
+        <td class="p-3 text-right whitespace-nowrap tabular-nums font-semibold ${r.diff !== null ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">${r.diff !== null ? r.diff.toFixed(2) : '—'}</td>
+        <td class="p-3 text-center text-slate-500 dark:text-slate-400 whitespace-nowrap">${r.sleep}</td>
+        <td class="p-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">${r.exercise}</td>
+        <td class="p-3 text-xs leading-relaxed">${r.note}</td>
+      </tr>
+    `).join('');
+
+    // Daily Table with filter + search
+    let activeFilter = 'all';
+    function renderDailyTable() {
+      const q = document.getElementById('logSearch').value.trim().toLowerCase();
+      const list = dailyRecords.slice().reverse().filter(r => {
+        if (activeFilter === 'weight' && r.weight === null) return false;
+        if (activeFilter === 'highp' && (r.protein === null || r.protein < 50)) return false;
+        if (q && !(r.date.toLowerCase().includes(q) || r.meals.toLowerCase().includes(q) || r.note.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById('dailyTableBody').innerHTML = list.map((r, idx) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition ${idx === 0 && activeFilter === 'all' && !q ? 'bg-teal-50/40 dark:bg-teal-950/25' : ''}">
+          <td class="p-3 font-bold whitespace-nowrap tabular-nums ${idx === 0 && activeFilter === 'all' && !q ? 'text-teal-600 dark:text-teal-400' : ''}">${r.date}</td>
+          <td class="p-3 text-right font-bold whitespace-nowrap tabular-nums">${r.weight !== null ? r.weight.toFixed(2) : '<span class="text-slate-400 font-normal">—</span>'}</td>
+          <td class="p-3 text-right whitespace-nowrap tabular-nums">${r.kcal !== null ? r.kcal.toLocaleString() : '<span class="text-slate-400">—</span>'}</td>
+          <td class="p-3 text-right whitespace-nowrap tabular-nums">${r.protein !== null ? r.protein.toFixed(1) : '<span class="text-slate-400">—</span>'}</td>
+          <td class="p-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">${r.meals}</td>
+          <td class="p-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">${r.note}</td>
+        </tr>
+      `).join('');
+    }
+    renderDailyTable();
+    document.getElementById('logSearch').addEventListener('input', renderDailyTable);
+    document.querySelectorAll('.f-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.f-tab').forEach(b => {
+          b.className = b === btn
+            ? 'f-tab px-2.5 py-1 rounded-lg bg-teal-600 text-white transition'
+            : 'f-tab px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 transition';
+        });
         renderDailyTable();
-        document.getElementById('logSearch').addEventListener('input', e => renderDailyTable(e.target.value));
+      });
+    });
 
-        // 體重趨勢圖 (Chart.js)
-        const wCtx = document.getElementById('weightChart').getContext('2d');
-        const gradientFill = wCtx.createLinearGradient(0, 0, 0, 300);
-        gradientFill.addColorStop(0, 'rgba(13, 148, 136, 0.4)');
-        gradientFill.addColorStop(1, 'rgba(13, 148, 136, 0.0)');
+    // Simulator
+    const simSlider = document.getElementById('simSlider');
+    function updateSim() {
+      const w = parseFloat(simSlider.value);
+      const bmi = w / (HEIGHT_M * HEIGHT_M);
+      const diff = w - CURRENT_WEIGHT;
+      document.getElementById('simWeightVal').textContent = `${w.toFixed(1)} kg`;
+      document.getElementById('simBmi').textContent = bmi.toFixed(2);
+      const statusEl = document.getElementById('simStatus');
+      if (bmi < 18.5) { statusEl.textContent = '體重過輕'; statusEl.className = 'text-xs font-bold text-amber-500 mt-1'; }
+      else if (bmi < 24) { statusEl.textContent = '健康正常'; statusEl.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1'; }
+      else { statusEl.textContent = '過重區間'; statusEl.className = 'text-xs font-bold text-amber-600 dark:text-amber-400 mt-1'; }
 
-        let weightChartInstance = null;
-        function renderWeightChart(mode = 'daily') {
-            const pts = mode === 'daily'
-                ? dailyRecords.filter(d => d.weight !== null).map(d => ({ label: d.date, val: d.weight }))
-                : weeklyRecords.map(w => ({ label: w.week, val: w.weight }));
+      document.getElementById('simDiff').textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(1)} kg`;
+      const etaEl = document.getElementById('simEta');
+      if (diff >= 0) {
+        etaEl.innerHTML = '已達成或低於目前體重（72.30 kg）！';
+      } else {
+        const days = Math.ceil(Math.abs(diff) / 0.13);
+        etaEl.innerHTML = `以近期速率（約 0.13 kg/天）預估約 <b class="text-teal-600 dark:text-teal-400">${days} 天</b> 達成`;
+      }
+    }
+    simSlider.addEventListener('input', updateSim);
+    updateSim();
 
-            if (weightChartInstance) weightChartInstance.destroy();
-            weightChartInstance = new Chart(wCtx, {
-                type: 'line',
-                data: {
-                    labels: pts.map(p => p.label),
-                    datasets: [
-                        {
-                            label: '實際體重 (kg)',
-                            data: pts.map(p => p.val),
-                            borderColor: '#0d9488',
-                            backgroundColor: gradientFill,
-                            borderWidth: 3,
-                            fill: true,
-                            tension: 0.35,
-                            pointBackgroundColor: '#ffffff',
-                            pointBorderColor: '#0d9488',
-                            pointBorderWidth: 2,
-                            pointRadius: 5,
-                            pointHoverRadius: 7
-                        },
-                        {
-                            label: '健康 BMI 24 (71.8 kg)',
-                            data: Array(pts.length).fill(71.8),
-                            borderColor: '#f59e0b',
-                            borderWidth: 1.5,
-                            borderDash: [4, 4],
-                            fill: false,
-                            pointRadius: 0
-                        },
-                        {
-                            label: '目標體重 (69.0 kg)',
-                            data: Array(pts.length).fill(69.0),
-                            borderColor: '#f43f5e',
-                            borderWidth: 2,
-                            borderDash: [5, 5],
-                            fill: false,
-                            pointRadius: 0
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
-                    plugins: {
-                        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
-                        tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 12, cornerRadius: 8 }
-                    },
-                    scales: {
-                        y: { min: 66, max: 84, grid: { color: '#e2e8f0' }, title: { display: true, text: '體重 (公斤)', color: '#64748b' } },
-                        x: { grid: { display: false } }
-                    }
-                }
-            });
+    // Daily Checklist (localStorage)
+    const tasks = [
+      { id: 'kcal', label: '熱量控制：1,550 ~ 1,650 kcal' },
+      { id: 'protein', label: '蛋白質達標：110 ~ 125g' },
+      { id: 'water', label: '飲水充足：2,500 ~ 3,000 c.c.' },
+      { id: 'exercise', label: '有氧 / RDL 肌力 + 腿部伸展' },
+      { id: 'sleep', label: '23:30 躺平（睡滿 7 小時）' }
+    ];
+    let checked = JSON.parse(localStorage.getItem('wt_checklist') || '{}');
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      const done = tasks.filter(t => checked[t.id]).length;
+      document.getElementById('checklistScore').textContent = `${done}/${tasks.length}`;
+      container.innerHTML = tasks.map(t => `
+        <label class="flex items-center gap-2.5 p-2 rounded-xl cursor-pointer transition ${checked[t.id] ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 line-through opacity-80' : 'bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <input type="checkbox" data-tid="${t.id}" ${checked[t.id] ? 'checked' : ''} class="accent-teal-600 w-4 h-4 rounded" />
+          <span>${t.label}</span>
+        </label>
+      `).join('');
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', e => {
+          checked[e.target.dataset.tid] = e.target.checked;
+          localStorage.setItem('wt_checklist', JSON.stringify(checked));
+          renderChecklist();
+        });
+      });
+    }
+    renderChecklist();
+
+    // Charts
+    let currentWMode = 'daily';
+    let weightChartInst = null;
+    function renderWeightChart(mode = 'daily') {
+      currentWMode = mode;
+      const ctx = document.getElementById('weightChart').getContext('2d');
+      const gridColor = isDark ? 'rgba(148,163,184,0.15)' : '#e2e8f0';
+      const tickColor = isDark ? '#94a3b8' : '#64748b';
+
+      const pts = mode === 'weekly'
+        ? weeklyRecords.map(w => ({ label: w.week, val: w.weight }))
+        : dailyRecords.filter(d => d.weight !== null).map(d => ({
+            label: d.date,
+            val: mode === 'bmi' ? Number((d.weight / (HEIGHT_M * HEIGHT_M)).toFixed(2)) : d.weight
+          }));
+
+      const grad = ctx.createLinearGradient(0, 0, 0, 280);
+      grad.addColorStop(0, 'rgba(13, 148, 136, 0.38)');
+      grad.addColorStop(1, 'rgba(13, 148, 136, 0.0)');
+
+      const datasets = [
+        {
+          label: mode === 'bmi' ? 'BMI 指數' : '實際體重 (kg)',
+          data: pts.map(p => p.val),
+          borderColor: '#0d9488',
+          backgroundColor: grad,
+          borderWidth: 3,
+          fill: true,
+          tension: 0.35,
+          pointBackgroundColor: isDark ? '#0f172a' : '#ffffff',
+          pointBorderColor: '#0d9488',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7
+        },
+        {
+          label: mode === 'bmi' ? '健康標準 (BMI 24.0)' : '健康 BMI 24 (71.8 kg)',
+          data: Array(pts.length).fill(mode === 'bmi' ? 24.0 : 71.8),
+          borderColor: '#f59e0b',
+          borderWidth: 1.5,
+          borderDash: [4, 4],
+          fill: false,
+          pointRadius: 0
+        },
+        {
+          label: mode === 'bmi' ? '目標 BMI (23.05)' : '12/12 目標 (69.0 kg)',
+          data: Array(pts.length).fill(mode === 'bmi' ? 23.05 : 69.0),
+          borderColor: '#f43f5e',
+          borderWidth: 2,
+          borderDash: [5, 5],
+          fill: false,
+          pointRadius: 0
         }
-        renderWeightChart('daily');
+      ];
 
-        // 熱量與蛋白質長條圖 (Chart.js)
-        const nCtx = document.getElementById('nutritionChart').getContext('2d');
-        let nutritionChartInstance = null;
-        function renderNutritionChart(mode = 'calories') {
-            const isCal = mode === 'calories';
-            const pts = dailyRecords.filter(d => isCal ? (d.kcal !== null && d.kcal > 0) : (d.protein !== null && d.protein > 0));
-            if (nutritionChartInstance) nutritionChartInstance.destroy();
-            nutritionChartInstance = new Chart(nCtx, {
-                type: 'bar',
-                data: {
-                    labels: pts.map(p => p.date),
-                    datasets: [
-                        {
-                            label: isCal ? '每日熱量攝取 (kcal)' : '每日蛋白質攝取 (g)',
-                            data: pts.map(p => isCal ? p.kcal : p.protein),
-                            backgroundColor: isCal
-                                ? pts.map(p => p.kcal > 1800 ? 'rgba(245, 158, 11, 0.85)' : 'rgba(13, 148, 136, 0.85)')
-                                : 'rgba(99, 102, 241, 0.85)',
-                            borderRadius: 6
-                        },
-                        {
-                            type: 'line',
-                            label: isCal ? '目標上限 (1,650 kcal)' : '目標下限 (110 g)',
-                            data: Array(pts.length).fill(isCal ? 1650 : 110),
-                            borderColor: '#10b981',
-                            borderWidth: 2,
-                            borderDash: [5, 5],
-                            pointRadius: 0,
-                            fill: false
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } },
-                        tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', padding: 10, cornerRadius: 8 }
-                    },
-                    scales: {
-                        y: { beginAtZero: true, max: isCal ? 2400 : 140, grid: { color: '#e2e8f0' } },
-                        x: { grid: { display: false } }
-                    }
-                }
-            });
+      if (weightChartInst) weightChartInst.destroy();
+      weightChartInst = new Chart(ctx, {
+        type: 'line',
+        data: { labels: pts.map(p => p.label), datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { color: tickColor, usePointStyle: true, boxWidth: 8 } },
+            tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.92)', padding: 12, cornerRadius: 10 }
+          },
+          scales: {
+            y: {
+              min: mode === 'bmi' ? 22 : 67,
+              max: mode === 'bmi' ? 28.5 : 84,
+              grid: { color: gridColor },
+              ticks: { color: tickColor }
+            },
+            x: { grid: { display: false }, ticks: { color: tickColor } }
+          }
         }
-        renderNutritionChart('calories');
+      });
+    }
 
-        // 切換按鈕事件
-        const activeBtn = 'px-3 py-1 rounded-md bg-teal-600 text-white transition';
-        const inactiveBtn = 'px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
-        document.getElementById('btnDailyWeight').onclick = () => {
-            document.getElementById('btnDailyWeight').className = activeBtn;
-            document.getElementById('btnWeeklyWeight').className = inactiveBtn;
-            renderWeightChart('daily');
-        };
-        document.getElementById('btnWeeklyWeight').onclick = () => {
-            document.getElementById('btnWeeklyWeight').className = activeBtn;
-            document.getElementById('btnDailyWeight').className = inactiveBtn;
-            renderWeightChart('weekly');
-        };
-        document.getElementById('btnCalories').onclick = () => {
-            document.getElementById('btnCalories').className = activeBtn;
-            document.getElementById('btnProtein').className = inactiveBtn;
-            renderNutritionChart('calories');
-        };
-        document.getElementById('btnProtein').onclick = () => {
-            document.getElementById('btnProtein').className = activeBtn;
-            document.getElementById('btnCalories').className = inactiveBtn;
-            renderNutritionChart('protein');
-        };
-    </script>
+    let currentNMode = 'calories';
+    let nutritionChartInst = null;
+    function renderNutritionChart(mode = 'calories') {
+      currentNMode = mode;
+      const ctx = document.getElementById('nutritionChart').getContext('2d');
+      const gridColor = isDark ? 'rgba(148,163,184,0.15)' : '#e2e8f0';
+      const tickColor = isDark ? '#94a3b8' : '#64748b';
+
+      const pts = dailyRecords.filter(d => (d.kcal !== null && d.kcal > 0) || (d.protein !== null && d.protein > 0));
+      let datasets = [];
+      if (mode === 'calories') {
+        datasets = [
+          {
+            label: '每日熱量 (kcal)',
+            data: pts.map(p => p.kcal),
+            backgroundColor: pts.map(p => p.kcal > 1800 ? 'rgba(245, 158, 11, 0.85)' : 'rgba(13, 148, 136, 0.85)'),
+            borderRadius: 6
+          },
+          {
+            type: 'line',
+            label: '熱量目標上限 (1,650 kcal)',
+            data: Array(pts.length).fill(1650),
+            borderColor: '#10b981',
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 0
+          }
+        ];
+      } else if (mode === 'protein') {
+        datasets = [
+          {
+            label: '每日蛋白質 (g)',
+            data: pts.map(p => p.protein),
+            backgroundColor: 'rgba(99, 102, 241, 0.85)',
+            borderRadius: 6
+          },
+          {
+            type: 'line',
+            label: '蛋白質目標下限 (110 g)',
+            data: Array(pts.length).fill(110),
+            borderColor: '#10b981',
+            borderWidth: 2,
+            borderDash: [5, 5],
+            pointRadius: 0
+          }
+        ];
+      } else {
+        datasets = [
+          { label: '熱量 (kcal)', data: pts.map(p => p.kcal), backgroundColor: 'rgba(13, 148, 136, 0.78)', borderRadius: 5, yAxisID: 'y' },
+          { type: 'line', label: '蛋白質 (g)', data: pts.map(p => p.protein), borderColor: '#6366f1', backgroundColor: '#6366f1', borderWidth: 2.5, tension: 0.3, yAxisID: 'y1' }
+        ];
+      }
+
+      if (nutritionChartInst) nutritionChartInst.destroy();
+      const scales = mode === 'both'
+        ? {
+            y: { type: 'linear', position: 'left', beginAtZero: true, max: 2400, grid: { color: gridColor }, ticks: { color: tickColor } },
+            y1: { type: 'linear', position: 'right', beginAtZero: true, max: 140, grid: { drawOnChartArea: false }, ticks: { color: '#6366f1' } },
+            x: { grid: { display: false }, ticks: { color: tickColor } }
+          }
+        : {
+            y: { beginAtZero: true, max: mode === 'calories' ? 2400 : 140, grid: { color: gridColor }, ticks: { color: tickColor } },
+            x: { grid: { display: false }, ticks: { color: tickColor } }
+          };
+
+      nutritionChartInst = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: pts.map(p => p.date), datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { color: tickColor, usePointStyle: true, boxWidth: 8 } },
+            tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.92)', padding: 10, cornerRadius: 10 }
+          },
+          scales
+        }
+      });
+    }
+
+    document.querySelectorAll('.w-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.w-tab').forEach(b => {
+          b.className = b === btn
+            ? 'w-tab px-3 py-1.5 rounded-lg bg-teal-600 text-white transition'
+            : 'w-tab px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition';
+        });
+        renderWeightChart(btn.dataset.wmode);
+      });
+    });
+    document.querySelectorAll('.n-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.n-tab').forEach(b => {
+          b.className = b === btn
+            ? 'n-tab px-3 py-1.5 rounded-lg bg-teal-600 text-white transition'
+            : 'n-tab px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition';
+        });
+        renderNutritionChart(btn.dataset.nmode);
+      });
+    });
+
+    applyTheme();
+  </script>
 </body>
 </html>
